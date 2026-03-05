@@ -6,4 +6,19 @@ public partial class ListarProduto : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    private void Adicionar_Clicked(object sender, EventArgs e)
+    {
+        try
+        {
+            Navigation.PushAsync(new Views.NovoProduto());
+        } catch (Exception ex) 
+        {
+            DisplayAlertAsync("Erro", ex.Message, "OK");
+        }
+    }
+    private void Somar_Clicked(object sender, EventArgs e)
+    {
+
+    }
 }
