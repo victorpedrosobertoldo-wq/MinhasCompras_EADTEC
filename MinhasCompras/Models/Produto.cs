@@ -1,4 +1,5 @@
-﻿using SQLite;
+﻿
+using SQLite;
 
 namespace MinhasCompras.Models
 {
@@ -9,5 +10,6 @@ namespace MinhasCompras.Models
         public string Descricao { get; set; }
         public double Preco { get; set; }
         public double Quatidade { get; set; }
+        public double Total { get => Quatidade * Preco; }
     }
 }
