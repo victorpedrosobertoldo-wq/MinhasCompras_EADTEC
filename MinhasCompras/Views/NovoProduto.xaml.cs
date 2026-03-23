@@ -16,14 +16,14 @@ public partial class NovoProduto : ContentPage
             Produto p = new Produto
             {
                 Descricao = DescricaoEntry.Text,
-                Quatidade = Convert.ToDouble(QuantidadeEntry.Text),
+                Quantidade = Convert.ToDouble(QuantidadeEntry.Text),
                 Preco = Convert.ToDouble(PrecoUnitarioEntry.Text)
 
             };
             
             await App.Db.insert(p);
             await DisplayAlertAsync("Sucesso", "Produto Incerido", "OK");
-
+            await Navigation.PopAsync();
 
 
         }

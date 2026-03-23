@@ -1,4 +1,5 @@
 ﻿using MinhasCompras.Models;
+using MinhasCompras.Views;
 using SQLite;
 
 namespace MinhasCompras.Helpers
@@ -24,7 +25,7 @@ namespace MinhasCompras.Helpers
             string sql = "UPDATE Produto SET Descricao = ?, Preco = ?, Quatidade = ? WHERE Id = ?";
             return _conn.QueryAsync<Produto>(
                 
-                sql, p.Descricao, p.Preco, p.Quatidade, p.Id
+                sql, p.Descricao, p.Preco, p.Quantidade, p.Id
                 );
         }
 
@@ -33,6 +34,7 @@ namespace MinhasCompras.Helpers
         return _conn.Table<Produto>().DeleteAsync(i => i.Id == ID);
         }
 
+        
         public Task<List<Produto>> GetAll() { 
         
            return _conn.Table<Produto>().ToListAsync();

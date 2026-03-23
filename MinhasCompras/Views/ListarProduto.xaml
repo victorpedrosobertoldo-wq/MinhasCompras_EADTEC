@@ -11,9 +11,9 @@
     
     <VerticalStackLayout>
         <SearchBar x:Name="txt_search" Placeholder="Pesquisar produto" TextChanged="txt_search_TextChanged"/>
-        <ListView x:Name="lst_produtos">
+        <ListView x:Name="lst_produtos" ItemSelected="lst_produtos_ItemSelected">
             <ListView.Header>
-                <Grid ColumnDefinitions="*, *, *, *, *, *">
+                <Grid ColumnDefinitions="*, *, *, *, *">
                     <Label Text="ID" Grid.Column="0" FontAttributes="Bold"/>
                     <Label Text="Descrição" Grid.Column="1" FontAttributes="Bold"/>
                     <Label Text="Preço" Grid.Column="2" FontAttributes="Bold"/>
@@ -27,11 +27,11 @@
                         <ViewCell.ContextActions>
                             <MenuItem Text="Remover" Clicked="MenuItem_Clicked" CommandParameter="{Binding .}"/>
                         </ViewCell.ContextActions>
-                        <Grid ColumnDefinitions="*, *, *, *, *, *">
+                        <Grid ColumnDefinitions="*, *, *, *, *">
                             <Label Text="{Binding Id}" Grid.Column="0" FontAttributes="Bold"/>
                             <Label Text="{Binding Descricao}" Grid.Column="1" FontAttributes="Bold"/>
                             <Label Text="{Binding Preco}" Grid.Column="2" FontAttributes="Bold"/>
-                            <Label Text="{Binding Quatidade}" Grid.Column="3" FontAttributes="Bold"/>
+                            <Label Text="{Binding Quantidade}" Grid.Column="3" FontAttributes="Bold"/>
                             <Label Text="{Binding Total}" Grid.Column="4" FontAttributes="Bold"/>
                         </Grid>
                     </ViewCell>

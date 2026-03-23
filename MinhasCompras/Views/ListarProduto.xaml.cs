@@ -5,22 +5,30 @@ namespace MinhasCompras.Views;
 
 public partial class ListarProduto : ContentPage
 {
-	ObservableCollection<Produto> lista = new ObservableCollection<Produto>();
+    ObservableCollection<Produto> lista = new ObservableCollection<Produto>();
 
 
 
     public ListarProduto()
-	{
-		InitializeComponent();
-	
+    {
+        InitializeComponent();
+
         lst_produtos.ItemsSource = lista;
     }
 
     protected async override void OnAppearing()
     {
-        List<Produto> tmp = await App.Db.GetAll();
-    
-        tmp.ForEach ( i => lista.Add(i));
+        try
+        {
+            lista.Clear();
+            List<Produto> tmp = await App.Db.GetAll();
+
+            tmp.ForEach(i => lista.Add(i));
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Erro", ex.Message, "OK");
+        }
     }
 
 
@@ -30,7 +38,8 @@ public partial class ListarProduto : ContentPage
         try
         {
             Navigation.PushAsync(new Views.NovoProduto());
-        } catch (Exception ex) 
+        }
+        catch (Exception ex)
         {
             DisplayAlertAsync("Erro", ex.Message, "OK");
         }
@@ -46,18 +55,57 @@ public partial class ListarProduto : ContentPage
 
     private async void txt_search_TextChanged(object sender, TextChangedEventArgs e)
     {
-        string q = e.NewTextValue;
+        try
+        {
+            string q = e.NewTextValue;
 
-        lista.Clear();
+            lista.Clear();
 
-        List<Produto> tmp = await App.Db.search(q);
+            List<Produto> tmp = await App.Db.search(q);
 
-        tmp.ForEach(i => lista.Add(i));
-
+            tmp.ForEach(i => lista.Add(i));
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Erro", ex.Message, "OK");
+        }
     }
 
-    private void MenuItem_Clicked(object sender, EventArgs e)
+    private async void MenuItem_Clicked(object sender, EventArgs e)
     {
-        
+        try
+        {
+            MenuItem selecionado = sender as MenuItem;
+            Produto p = selecionado.BindingContext as Produto;
+
+            bool confirm = await DisplayAlertAsync("Tem Certeza?", $"Remover {p.Descricao}?", "Sim", "Não");
+
+            if (confirm)
+            {
+                await App.Db.delete(p.Id);
+                lista.Remove(p);
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Erro", ex.Message, "OK");
+        }
+    }
+
+    private void lst_produtos_ItemSelected(object sender, SelectedItemChangedEventArgs e)
+    {
+        try
+        {
+            Produto p = e.SelectedItem as Produto;
+            Navigation.PushAsync(new Views.EditarProduto
+            {
+                BindingContext = p,
+            });
+
+        }
+        catch (Exception ex)
+        {
+            DisplayAlertAsync("Erro", ex.Message, "OK");
+        }
     }
 }
